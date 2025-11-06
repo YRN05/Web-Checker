@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>URL Safety Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f2f2f2;
+        }
+        h1 { color: #333; }
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 400px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .safe { background: #d4edda; color: #155724; }
+        .unsafe { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>URL Safety Checker</h1>
+    <form action="/check" method="POST">
+        <label for="url">Masukkan URL:</label>
+        <input type="text" id="url" name="url" placeholder="https://example.com" required>
+        <button type="submit">Periksa</button>
+    </form>
+
+    {{if .Result}}
+        <div class="result {{if .Safe}}safe{{else}}unsafe{{end}}">
+            Hasil: {{.Result}}
+        </div>
+    {{end}}
+</body>
+</html>
